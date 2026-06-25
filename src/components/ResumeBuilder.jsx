@@ -20,7 +20,7 @@ import ClassicTemplate from "./Templates/ClassicTemplate";
 import MinimalTemplate from "./Templates/MinimalTemplate";
 
 // PDF export
-import html2canvas from "html2canvas";
+import html2canvas from "html2canvas-pro";
 import { jsPDF } from "jspdf";
 
 export default function ResumeBuilder({ resumeId, onBack }) {
@@ -126,9 +126,40 @@ export default function ResumeBuilder({ resumeId, onBack }) {
     const element = previewRef.current;
     if (!element) return;
 
+    let parent = null;
+    let grandparent = null;
+    let originalParentStyle = "";
+    let originalGrandparentStyle = "";
+    let originalGrandparentClass = "";
+
     try {
       setSaving(true);
       setSaveStatus("Generating PDF...");
+
+      parent = element.parentElement; // scaled wrapper
+      grandparent = parent ? parent.parentElement : null; // scroll pane container
+
+      if (grandparent && parent) {
+        originalParentStyle = parent.getAttribute("style") || "";
+        originalGrandparentStyle = grandparent.getAttribute("style") || "";
+        originalGrandparentClass = grandparent.className;
+
+        // Force rendering in layout tree, but shift off-screen so user doesn't see visual glitching
+        grandparent.style.display = "flex";
+        grandparent.style.position = "fixed";
+        grandparent.style.left = "-9999px";
+        grandparent.style.top = "0";
+        grandparent.style.width = "794px";
+        grandparent.style.height = "auto";
+        grandparent.style.zIndex = "-1000";
+
+        // Remove any transforms during capture to prevent distorted rendering coordinates
+        parent.style.transform = "none";
+        parent.style.scale = "none";
+      }
+
+      // Measure true layout height now that it's visible in the layout tree
+      const scrollHeight = element.scrollHeight || 1123;
 
       // Set options for html2canvas
       const options = {
@@ -137,9 +168,9 @@ export default function ResumeBuilder({ resumeId, onBack }) {
         logging: false,
         backgroundColor: "#ffffff",
         width: 794,
-        height: element.scrollHeight || 1123,
+        height: scrollHeight,
         windowWidth: 794,
-        windowHeight: element.scrollHeight || 1123
+        windowHeight: scrollHeight
       };
 
       const canvas = await html2canvas(element, options);
@@ -176,6 +207,21 @@ export default function ResumeBuilder({ resumeId, onBack }) {
       alert("Failed to export PDF: " + err.message);
       setSaveStatus("Failed PDF export");
     } finally {
+      // Restore original styles in all cases
+      if (grandparent && parent) {
+        if (originalParentStyle) {
+          parent.setAttribute("style", originalParentStyle);
+        } else {
+          parent.removeAttribute("style");
+        }
+
+        if (originalGrandparentStyle) {
+          grandparent.setAttribute("style", originalGrandparentStyle);
+        } else {
+          grandparent.removeAttribute("style");
+        }
+        grandparent.className = originalGrandparentClass;
+      }
       setSaving(false);
     }
   }

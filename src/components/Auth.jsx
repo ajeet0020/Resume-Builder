@@ -41,7 +41,7 @@ export default function Auth() {
       if (err.code === "auth/email-already-in-use") {
         setError("This email is already in use.");
       } else if (err.code === "auth/invalid-credential") {
-        setError("Invalid email or password.");
+        setError("Invalid email or password. If you don't have an account, please Sign Up first.");
       } else if (err.code === "auth/weak-password") {
         setError("Password is too weak.");
       } else {
