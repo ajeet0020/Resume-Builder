@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', 'system-ui', '-apple-system', 'sans-serif';
+  --font-serif: 'Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif';
+  --font-outfit: 'Outfit', 'sans-serif';
+}
+
+@utility resume-paper {
+  background-color: white;
+  color: #1e293b; /* slate-800 */
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  aspect-ratio: 1 / 1.4142; /* A4 aspect ratio */
+  width: 100%;
+  max-width: 794px; /* Standard A4 width at 96 DPI */
+  min-height: 1123px; /* Standard A4 height at 96 DPI */
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+@utility glass {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@utility glass-light {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@utility page-break-avoid {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+body {
+  background-color: #020617; /* slate-950 */
+  color: #f8fafc; /* slate-50 */
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar for sleek UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.7);
+}
+
+/* 
+  Custom Plain HEX Color utilities for html2canvas compatibility. 
+  Tailwind v4 uses oklch() color functions which fail in html2canvas parsing.
+*/
+.res-bg-white { background-color: #ffffff !important; }
+.res-bg-sidebar { background-color: #f8fafc !important; }
+.res-bg-light { background-color: #f1f5f9 !important; }
+
+.res-text-dark { color: #0f172a !important; }     /* slate-900 */
+.res-text-main { color: #334155 !important; }     /* slate-700 */
+.res-text-muted { color: #64748b !important; }    /* slate-500 */
+.res-text-light { color: #94a3b8 !important; }    /* slate-400 */
+
+.res-border-light { border-color: #f1f5f9 !important; }
+.res-border-medium { border-color: #e2e8f0 !important; }
+
+/* Accent Color Themes (HEX values) */
+.res-text-indigo { color: #4f46e5 !important; }
+.res-border-indigo { border-color: #4f46e5 !important; }
+.res-bg-indigo-light { background-color: #e0e7ff !important; }
+.res-text-indigo-dark { color: #3730a3 !important; }
+
+.res-text-blue { color: #2563eb !important; }
+.res-border-blue { border-color: #2563eb !important; }
+.res-bg-blue-light { background-color: #dbeafe !important; }
+.res-text-blue-dark { color: #1e40af !important; }
+
+.res-text-violet { color: #7c3aed !important; }
+.res-border-violet { border-color: #7c3aed !important; }
+.res-bg-violet-light { background-color: #ede9fe !important; }
+.res-text-violet-dark { color: #5b21b6 !important; }
+
+.res-text-emerald { color: #059669 !important; }
+.res-border-emerald { border-color: #059669 !important; }
+.res-bg-emerald-light { background-color: #d1fae5 !important; }
+.res-text-emerald-dark { color: #065f46 !important; }
+
+.res-text-rose { color: #e11d48 !important; }
+.res-border-rose { border-color: #e11d48 !important; }
+.res-bg-rose-light { background-color: #ffe4e6 !important; }
+.res-text-rose-dark { color: #9f1239 !important; }
+
+.res-text-amber { color: #d97706 !important; }
+.res-border-amber { border-color: #d97706 !important; }
+.res-bg-amber-light { background-color: #fef3c7 !important; }
+.res-text-amber-dark { color: #92400e !important; }
+
+.res-text-charcoal { color: #334155 !important; }
+.res-border-charcoal { border-color: #334155 !important; }
+.res-bg-charcoal-light { background-color: #f1f5f9 !important; }
+.res-text-charcoal-dark { color: #1e293b !important; }
